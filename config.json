@@ -1,0 +1,15 @@
+{
+  "best_model": "Model A (MSE)",
+  "threshold": 0.07679083943367004,
+  "features": [
+    "Temperature",
+    "Vibration",
+    "Pressure",
+    "Motor_RPM",
+    "Current",
+    "Working_Hours"
+  ],
+  "error_metric": "per-sample MSE",
+  "percentile": 95,
+  "huber_delta": 1.0
+}
