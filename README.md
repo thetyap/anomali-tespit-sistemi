@@ -75,3 +75,13 @@ Adam (0.001), 20 epoch, batch 32, aynı başlangıç ağırlıkları. Huber delt
 ![Kayıp](loss_curves.png)
 ![Karışıklık matrisleri](confusion_matrices.png)
 ![Hata dağılımı](error_distributions.png)
+## Teknik Değerlendirme Ekleri (Soru 4 ve Sınır Notları)
+
+### 4. Üç modelin toplam iterasyon sayısı kaçtır?
+Eğitim setinde **1.050 normal kayıt** (`1.500 × 0.70`), `batch_size = 32` için epoch başına `ceil(1050 / 32) = 33` adım vardır.
+- Tek model (20 epoch): `33 × 20 = 660` iterasyon
+- Üç model toplamı (Model A, Model B, Model C): `660 × 3 = 1.980` iterasyon
+
+### Sınır Kontrolleri ve Şema Notu
+- `predict.py` negatif değerleri, eksik alanları, sayısal olmayan girişleri ve tümü sıfır sensörleri reddeder; `Working_Hours` için `(0, 24]` sınırı uygulanır. Diğer sensörlerde aşırı arıza değerlerinin yakalanabilmesi için üst sınır yoktur.
+- `Scenario` sütunu yalnızca veri üretimi/analiz takibi içindir; model eğitimine ve tahmin girdisine dahil edilmez.
